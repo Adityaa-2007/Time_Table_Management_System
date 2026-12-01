@@ -33,7 +33,7 @@ A web-based mini project designed to streamline creating, managing, and viewing 
 
 ### 1. Login & Role Selection
 ![Login Screen](screenshots/login.png)
-
+screenshots/login.png
 ### 2. Admin Dashboard
 ![Admin Dashboard](screenshots/admin-dashboard.png)
 
