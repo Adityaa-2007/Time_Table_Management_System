@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COLLEGE TIME TABLE MANAGEMENT SYSTEM</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ================= LOGIN / ROLE SELECTION BLOCK ================= -->
+    <section id="authSection" class="auth-wrapper">
+        <div class="auth-card">
+            <h1>TIMETABLE PORTAL</h1>
+            <p class="subtitle">Select your role to continue</p>
+
+            <div class="role-tabs">
+                <button id="studentTab" class="tab-btn active" onclick="switchAuthTab('STUDENT')">Student Block</button>
+                <button id="adminTab" class="tab-btn" onclick="switchAuthTab('ADMIN')">Admin Block</button>
+            </div>
+
+            <!-- Student Entry Form -->
+            <form id="studentForm" class="auth-form">
+                <div class="form-group">
+                    <label for="studentClass">Select Branch & Semester</label>
+                    <select id="studentClass" required>
+
+                        <option value="CSE-AIML-3">B.Tech CSE-AIML — Semester 3</option>
+                        <option value="CSE-AIDS-3">B.Tech CSE-AIDS — Semester 3</option>
+                        <option value="CSE-AIML-5">B.Tech CSE-AIML — Semester 5</option>
+                        <option value="CSE-AIDS-5">B.Tech CSE-AIDS — Semester 5</option>
+                        <option value="CSE-AIML-7">B.Tech CSE-AIML — Semester 7</option>
+                        <option value="CSE-AIDS-7">B.Tech CSE-AIDS — Semester 7</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn primary full-width">View Timetable</button>
+            </form>
+
+            <!-- Admin Login Form -->
+            <form id="adminForm" class="auth-form hidden">
+                <!-- Add {% csrf_token %} here in Django -->
+                <div class="form-group">
+                    <label for="adminUser">Admin Username</label>
+                    <input type="text" id="adminUser" placeholder="admin" required>
+                </div>
+                <div class="form-group">
+                    <label for="adminPass">Password</label>
+                    <input type="password" id="adminPass" placeholder="admin123" required>
+                </div>
+                <p id="loginError" class="error-text hidden">Invalid username or password.</p>
+                <button type="submit" class="btn primary full-width">Login as Admin</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ================= MAIN DASHBOARD (ADMIN & STUDENT) ================= -->
+    <section id="dashboardSection" class="hidden">
+        <header>
+            <div class="header-content">
+                <div class="title-row">
+                    <h1>TIMETABLE MANAGEMENT SYSTEM</h1>
+                    <span id="roleBadge" class="role-badge">Student</span>
+                </div>
+                <p id="classSubtitle">B.Tech CSE-AIML — Semester 3</p>
+            </div>
+
+            <div class="header-actions">
+                <!-- Admin-only class selector -->
+                <select id="adminClassSwitcher" class="class-switcher hidden">
+                    <option value="CSE-AIML-3">B.Tech CSE-AIML — Semester 3</option>
+                    <option value="CSE-AIDS-3">B.Tech CSE-AIDS — Semester 3</option>
+                    <option value="CSE-AIML-5">B.Tech CSE-AIML— Semester 5</option>
+                    <option value="CSE-AIDS-5">B.Tech CSE-AIDS — Semester 5</option>
+                    <option value="CSE-AIML-7">B.Tech CSE-AIML — Semester 7</option>
+                    <option value="CSE-AIDS-7">B.Tech CSE-AIDS — Semester 7</option>
+                </select>
+
+                <!-- Admin-only Add button -->
+                <button id="addClassBtn" class="btn primary hidden">+ Add Class</button>
+                <button onclick="window.print()" class="btn secondary">Print</button>
+                <button id="logoutBtn" class="btn danger">Logout</button>
+            </div>
+        </header>
+
+        <main>
+            <div class="table-container">
+                <table id="timetable">
+                    <thead>
+                        <tr>
+                            <th>Day / Time</th>
+                            <th>10:30 - 11:15</th>
+                            <th>11:15 - 12:00</th>
+                            <th>12:00 - 12:45</th>
+                            <th>12:45 - 01:25</th>
+                            <th>01:25 - 02:10</th>
+                            <th>02:10 - 02:50</th>
+                            <th>02:50 - 03:30</th>
+                            <th>03:30 - 04:15</th>
+                            <th>04:15 - 05:00</th>
+
+                        </tr>
+                    </thead>
+                    <tbody id="timetableBody">
+                        <!-- Rendered by script.js -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </section>
+
+    <!-- ================= ADMIN MODAL: ADD CLASS ================= -->
+    <div id="classModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeModal">&times;</span>
+            <h2>ADD NEW CLASS</h2>
+            <form id="classForm">
+                <div class="form-group">
+                    <label for="day">Day</label>
+                    <select id="day" required>
+                        <option value="Monday">Monday</option>
+                        <option value="Tuesday">Tuesday</option>
+                        <option value="Wednesday">Wednesday</option>
+                        <option value="Thursday">Thursday</option>
+                        <option value="Friday">Friday</option>
+                        <option value="Saturday">Saturday</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="timeSlot">Time Slot</label>
+                    <select id="timeSlot" required>
+                        <option value="10:30 - 11:15">10:30 - 11:15</option>
+                        <option value="11:15 - 12:00">11:15 - 12:00</option>
+                        <option value="12:00 - 12:45">12:00 - 12:45</option>
+                        <option value="12:45 - 01:25">12:45 - 01:25</option>
+                        <option value="01:25 - 02:10">01:25 - 02:10</option>
+                        <option value="02:10 - 02:50">02:10 - 02:50</option>
+                        <option value="02:50 - 03:30">02:50 - 03:30</option>
+                        <option value="03:30 - 04:15">03:30 - 04:15</option>
+                        <option value="04:15 - 05:00">04:15 - 05:00</option>
+                        
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Subject Name</label>
+                    <input type="text" id="subject" placeholder="e.g., Data Structures" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="faculty">Faculty Name</label>
+                    <input type="text" id="faculty" placeholder="e.g., Prof. Sharma" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="room">Room No.</label>
+                    <input type="text" id="room" placeholder="e.g., AL-300" required>
+                </div>
+
+                <button type="submit" class="btn primary full-width">Save Class</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
