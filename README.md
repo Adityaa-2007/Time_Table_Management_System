@@ -35,13 +35,13 @@ A web-based mini project designed to streamline creating, managing, and viewing 
 ![Login Screen](screenshots/login.png)
 screenshots/login.png
 ### 2. Admin Dashboard
-![Admin Dashboard](screenshots/admin-dashboard.png)
+![Admin Dashboard](screenshots/admin_login.png)
 
 ### 3. Add New Class Modal
 ![Add Class Modal](screenshots/add-class.png)
 
 ### 4. Student Timetable View
-![Student View](screenshots/student-view.png)
+![Student View](screenshots/dashboard.png)
 
 ---
 
