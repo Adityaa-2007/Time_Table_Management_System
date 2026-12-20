@@ -178,6 +178,7 @@ table {
 }
 
 th, td {
+    height: 60px;
     border: 1px solid #e2e8f0;
     padding: 12px;
     text-align: center;
